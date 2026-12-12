@@ -1,0 +1,31 @@
+name: Lab daily tickler
+on:
+  schedule:
+    # 15:00 UTC is 7 AM Pacific in winter and 8 AM in summer.
+    - cron: "0 15 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency: lab-state
+jobs:
+  post-today:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m lab.tickler
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LAB_LEARNER: ${{ vars.LAB_LEARNER }}
+          LAB_TIMEZONE: ${{ vars.LAB_TIMEZONE }}
+      - name: Save the start date the first time
+        run: |
+          if ! git diff --quiet lab/state.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -am "Start the 30-day lab"
+            git push
+          fi

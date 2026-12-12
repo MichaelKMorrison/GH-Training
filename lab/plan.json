@@ -1,0 +1,403 @@
+{
+  "name": "30-day GitHub Copilot lab",
+  "length_days": 30,
+  "days": [
+    {
+      "day": 1,
+      "theme": "Get set up",
+      "activities": [
+        {
+          "id": "d01-a",
+          "title": "Check you're being counted",
+          "repo": "GH-Training",
+          "feature": "Setup",
+          "steps": "Confirm you're opted in on GitHub Learn and VS Code's telemetry level isn't off. Sign in to Copilot in VS Code with the account you're training."
+        },
+        {
+          "id": "d01-b",
+          "title": "Ask Copilot to explain the repo",
+          "repo": "GH-Training",
+          "feature": "Chat in the IDE",
+          "steps": "Open GH-Training in VS Code, open Copilot Chat and ask: \"Explain how this project is laid out and how to run its tests.\""
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "theme": "Inline suggestions",
+      "activities": [
+        {
+          "id": "d02-a",
+          "title": "Add a --done filter with suggestions",
+          "repo": "GH-Training",
+          "feature": "Inline suggestions",
+          "steps": "In tasktracker/cli.py, start typing a `--done` flag for `list` that shows only finished tasks. Accept Copilot's suggestions with Tab, then run `python -m pytest -q`."
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "theme": "Inline chat",
+      "activities": [
+        {
+          "id": "d03-a",
+          "title": "Reject duplicate URLs",
+          "repo": "copilot-practice-api",
+          "feature": "Inline chat",
+          "steps": "Open bookmarks/store.py, select `add`, press Cmd+I (Ctrl+I) and ask: \"Raise ValueError if this URL is already saved, and add a test.\""
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "theme": "Next edit suggestions",
+      "activities": [
+        {
+          "id": "d04-a",
+          "title": "Rename and follow the edits",
+          "repo": "copilot-practice-web",
+          "feature": "Next edit suggestions",
+          "steps": "In src/habits.js rename `markDone` to `markHabitDone`. Accept the next-edit suggestions Copilot offers in the other places that use it, then run `npm test`."
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "theme": "Chat writes tests",
+      "activities": [
+        {
+          "id": "d05-a",
+          "title": "Cover streak edge cases",
+          "repo": "copilot-practice-web",
+          "feature": "Chat in the IDE",
+          "steps": "In Copilot Chat run `/tests` on `streak` and ask for cases with a gap day and an empty habit. Keep the ones that make sense."
+        }
+      ]
+    },
+    {
+      "day": 6,
+      "theme": "Pull request summary and review",
+      "activities": [
+        {
+          "id": "d06-a",
+          "title": "Ship this week's work as a PR",
+          "repo": "GH-Training",
+          "feature": "PR summary and code review",
+          "steps": "Push a branch with your day 2 change, open a pull request, click the Copilot icon in the description box for a summary, request Copilot as reviewer, answer its comments, then merge."
+        }
+      ]
+    },
+    {
+      "day": 7,
+      "theme": "Catch up and chat on GitHub.com",
+      "activities": [
+        {
+          "id": "d07-a",
+          "title": "Ask Copilot about a repo on the web",
+          "repo": "copilot-practice-api",
+          "feature": "Chat on GitHub.com",
+          "steps": "Open copilot-practice-api on github.com, open Copilot Chat and ask: \"What does do_POST miss when the request body is bad?\" Finish any open items from this week."
+        }
+      ]
+    },
+    {
+      "day": 8,
+      "theme": "Custom instructions",
+      "activities": [
+        {
+          "id": "d08-a",
+          "title": "Teach Copilot your house rules",
+          "repo": "copilot-practice-api",
+          "feature": "Custom instructions",
+          "steps": "Add one rule to .github/copilot-instructions.md (for example, \"Return errors as {error: message}\"). Ask Chat to add an endpoint and check it follows the rule."
+        }
+      ]
+    },
+    {
+      "day": 9,
+      "theme": "Path-specific instructions",
+      "activities": [
+        {
+          "id": "d09-a",
+          "title": "Instructions only for JavaScript",
+          "repo": "copilot-practice-web",
+          "feature": "Custom instructions",
+          "steps": "Create .github/instructions/js.instructions.md with `applyTo: \"src/**/*.js\"` and two rules. Ask Chat for a small change in src/ and see the rules applied."
+        }
+      ]
+    },
+    {
+      "day": 10,
+      "theme": "Prompt files",
+      "activities": [
+        {
+          "id": "d10-a",
+          "title": "Use and write a prompt file",
+          "repo": "GH-Training",
+          "feature": "Prompt files",
+          "steps": "In Chat, type `/write-tests` to run GH-Training's prompt file on tasktracker/store.py. Then copy it into copilot-practice-api as .github/prompts/write-tests.prompt.md and adapt it."
+        }
+      ]
+    },
+    {
+      "day": 11,
+      "theme": "Choose the right model",
+      "activities": [
+        {
+          "id": "d11-a",
+          "title": "Compare two models on one question",
+          "repo": "copilot-practice-api",
+          "feature": "Model choice",
+          "steps": "Ask Chat to explain bookmarks/server.py with one model, then switch models in the picker and ask again. Note which answer was faster and which was more useful."
+        }
+      ]
+    },
+    {
+      "day": 12,
+      "theme": "Custom agents",
+      "activities": [
+        {
+          "id": "d12-a",
+          "title": "Use an agent, then write one",
+          "repo": "GH-Training",
+          "feature": "Custom agents",
+          "steps": "In Chat pick the test-specialist agent and ask it to add a test. Then add .github/agents/api-tester.agent.md to copilot-practice-api (practice issue 6)."
+        }
+      ]
+    },
+    {
+      "day": 13,
+      "theme": "Agent mode in the IDE",
+      "activities": [
+        {
+          "id": "d13-a",
+          "title": "Build a feature with agent mode",
+          "repo": "copilot-practice-api",
+          "feature": "Agent mode",
+          "steps": "Switch Chat to Agent mode and give it practice issue 5 (GET /bookmarks?q=term). Let it edit and run the tests, then review every change before you keep it."
+        }
+      ]
+    },
+    {
+      "day": 14,
+      "theme": "Review the week",
+      "activities": [
+        {
+          "id": "d14-a",
+          "title": "Two PRs, two Copilot reviews",
+          "repo": "copilot-practice-api",
+          "feature": "PR summary and code review",
+          "steps": "Open PRs for your day 12 and day 13 work, get a Copilot summary and review on each, fix what's worth fixing, then merge both."
+        }
+      ]
+    },
+    {
+      "day": 15,
+      "theme": "Cloud agent",
+      "activities": [
+        {
+          "id": "d15-a",
+          "title": "Hand an issue to Copilot",
+          "repo": "copilot-practice-api",
+          "feature": "Cloud agent",
+          "steps": "Assign practice issue 1 (GET /bookmarks/{id}) to Copilot. When its PR arrives, read the session log and the diff. This uses one cloud agent run."
+        }
+      ]
+    },
+    {
+      "day": 16,
+      "theme": "Steer the cloud agent",
+      "activities": [
+        {
+          "id": "d16-a",
+          "title": "Ask for a change on its PR",
+          "repo": "copilot-practice-api",
+          "feature": "Cloud agent",
+          "steps": "Comment on yesterday's Copilot PR with one concrete change (mention @copilot). Review the update, request a Copilot code review, then merge."
+        }
+      ]
+    },
+    {
+      "day": 17,
+      "theme": "Copilot CLI",
+      "activities": [
+        {
+          "id": "d17-a",
+          "title": "Make a change from the terminal",
+          "repo": "copilot-practice-web",
+          "feature": "Copilot CLI",
+          "steps": "Start `copilot` in copilot-practice-web and ask it to build practice issue 5 (Export habits as JSON). Approve each step, run `npm test`, and open the PR."
+        }
+      ]
+    },
+    {
+      "day": 18,
+      "theme": "Agent skills",
+      "activities": [
+        {
+          "id": "d18-a",
+          "title": "Use a skill, then write one",
+          "repo": "GH-Training",
+          "feature": "Agent skills",
+          "steps": "Ask Chat to add a `delete` command and watch it use the add-cli-command skill. Then write .github/skills/add-habit-function/SKILL.md in copilot-practice-web."
+        }
+      ]
+    },
+    {
+      "day": 19,
+      "theme": "MCP servers",
+      "activities": [
+        {
+          "id": "d19-a",
+          "title": "Let Copilot read your issues",
+          "repo": "GH-Training",
+          "feature": "MCP",
+          "steps": "Start the GitHub MCP server from .vscode/mcp.json, then ask Chat in Agent mode: \"List my open issues in copilot-practice-web and suggest an order to do them.\""
+        }
+      ]
+    },
+    {
+      "day": 20,
+      "theme": "Cloud agent, second repo",
+      "activities": [
+        {
+          "id": "d20-a",
+          "title": "Delegate a UI feature",
+          "repo": "copilot-practice-web",
+          "feature": "Cloud agent",
+          "steps": "Assign practice issue 1 (delete button) to Copilot. Review its PR and request a Copilot code review before merging. This uses one cloud agent run."
+        }
+      ]
+    },
+    {
+      "day": 21,
+      "theme": "Copilot on your phone",
+      "activities": [
+        {
+          "id": "d21-a",
+          "title": "Review from GitHub Mobile",
+          "repo": "copilot-practice-web",
+          "feature": "Mobile",
+          "steps": "In GitHub Mobile, open your newest PR and ask Copilot to summarize it. Leave one review comment from the phone."
+        }
+      ]
+    },
+    {
+      "day": 22,
+      "theme": "Accessibility review",
+      "activities": [
+        {
+          "id": "d22-a",
+          "title": "Find and fix three issues",
+          "repo": "copilot-practice-web",
+          "feature": "Chat on GitHub.com",
+          "steps": "Ask Copilot Chat on github.com to review index.html and src/app.js for accessibility (practice issue 4). Fix its top three findings in one PR."
+        }
+      ]
+    },
+    {
+      "day": 23,
+      "theme": "Code review across repos",
+      "activities": [
+        {
+          "id": "d23-a",
+          "title": "One small PR in each repo",
+          "repo": "GH-Training",
+          "feature": "PR summary and code review",
+          "steps": "Open a small PR in GH-Training, copilot-practice-api and copilot-practice-web. Request a Copilot review on all three and merge the ones that pass."
+        }
+      ]
+    },
+    {
+      "day": 24,
+      "theme": "An agent workflow end to end",
+      "activities": [
+        {
+          "id": "d24-a",
+          "title": "Plan, build, review",
+          "repo": "GH-Training",
+          "feature": "Custom agents",
+          "steps": "Use the planner agent to plan a `due date` field for tasks, switch to Agent mode to build it, then open the PR with a Copilot summary and review."
+        }
+      ]
+    },
+    {
+      "day": 25,
+      "theme": "Fix with chat commands",
+      "activities": [
+        {
+          "id": "d25-a",
+          "title": "Break a test and let Copilot fix it",
+          "repo": "copilot-practice-api",
+          "feature": "Chat in the IDE",
+          "steps": "Change one assert so a test fails. Use `/explain` on the failure, then `/fix`, and ask `@workspace` where else the same logic lives."
+        }
+      ]
+    },
+    {
+      "day": 26,
+      "theme": "Delegate from the CLI",
+      "activities": [
+        {
+          "id": "d26-a",
+          "title": "Send a task to the cloud agent",
+          "repo": "GH-Training",
+          "feature": "Copilot CLI",
+          "steps": "From `copilot` in GH-Training, delegate a small task (for example, a `--version` flag) to the cloud agent, then review its PR. This uses one cloud agent run."
+        }
+      ]
+    },
+    {
+      "day": 27,
+      "theme": "Copilot SDK",
+      "activities": [
+        {
+          "id": "d27-a",
+          "title": "Try the SDK quickstart",
+          "repo": "GH-Training",
+          "feature": "Copilot API and SDK",
+          "steps": "Follow GitHub's Copilot SDK quickstart on docs.github.com in a scratch folder in GH-Training. Write down one thing you could build with it."
+        }
+      ]
+    },
+    {
+      "day": 28,
+      "theme": "Look back with Copilot",
+      "activities": [
+        {
+          "id": "d28-a",
+          "title": "Summarize your month",
+          "repo": "copilot-practice-api",
+          "feature": "Chat on GitHub.com",
+          "steps": "Ask Copilot Chat on github.com: \"Summarize what changed in this repo in the last 30 days.\" Compare it with your own memory of the work."
+        }
+      ]
+    },
+    {
+      "day": 29,
+      "theme": "Shore up your weakest skill",
+      "activities": [
+        {
+          "id": "d29-a",
+          "title": "Repeat a lab in a new repo",
+          "repo": "copilot-practice-web",
+          "feature": "Your choice",
+          "steps": "Open GitHub Learn, find the skill that looks weakest, and redo the matching lab day in a repo you didn't use for it the first time."
+        }
+      ]
+    },
+    {
+      "day": 30,
+      "theme": "Wrap up",
+      "activities": [
+        {
+          "id": "d30-a",
+          "title": "Check your level",
+          "repo": "GH-Training",
+          "feature": "Setup",
+          "steps": "Open your GitHub Learn dashboard and note your Copilot level and the date. Write two lines on what helped most in lab/NOTES.md and commit it."
+        }
+      ]
+    }
+  ]
+}

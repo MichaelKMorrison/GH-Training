@@ -40,3 +40,7 @@ python -m pip install pytest && python -m pytest -q
 | `add "<title>"` | Adds a task |
 | `list` | Lists all tasks |
 | `done <id>` | Marks a task as done |
+
+## 30-day lab
+
+The [30-day GitHub Copilot lab](lab/README.md) posts a to-do issue each morning, carries missed activities forward, and lets the learner add 2 more days with one link.

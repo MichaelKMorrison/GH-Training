@@ -1,0 +1,28 @@
+name: Lab extend
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: write
+  issues: write
+concurrency: lab-state
+jobs:
+  extend:
+    if: contains(github.event.issue.labels.*.name, 'lab-extend')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m lab.extend
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Save the new length
+        run: |
+          if ! git diff --quiet lab/state.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -am "Extend the lab plan by 2 days"
+            git push
+          fi

@@ -1,0 +1,8 @@
+name: Extend my lab plan
+description: Add 2 more days to the 30-day Copilot lab.
+title: "Extend my lab plan by 2 days"
+labels: ["lab-extend"]
+body:
+  - type: markdown
+    attributes:
+      value: Press **Create** below and your plan gets 2 more days. You'll see a confirmation comment within a minute.

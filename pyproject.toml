@@ -1,0 +1,8 @@
+[project]
+name = "tasktracker"
+version = "0.1.0"
+description = "A tiny to-do list CLI used to practice GitHub Copilot"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
